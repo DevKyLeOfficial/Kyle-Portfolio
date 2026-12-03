@@ -12,7 +12,7 @@ import aboutPhoto from '~/assets/media/who.jpg'
 export const site = {
   handle: 'kyle',
   name: 'Kyle',
-  title: 'Junior Full-Stack Developer',
+  title: 'Full-Stack Developer',
   tagline:
     'Eager to become a full-stack developer — I build with Nuxt, Laravel, and Node, test what ships, and design with Figma and Adobe tools.',
   metaDescription:
@@ -79,7 +79,7 @@ export const site = {
 
   media: {
     profile: profilePhoto,
-    profileAlt: 'Kyle — junior full-stack developer',
+    profileAlt: 'Kyle — full-stack developer',
     /** Crop focus — e.g. `center 15%` (higher face), `center top`, `center 35%` */
     profilePosition: 'center 18%',
     /** Replace app/assets/media/who.jpg (854×481 native — do not upscale in layout) */

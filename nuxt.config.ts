@@ -40,7 +40,7 @@ export default defineNuxtConfig({
       meta: [
         {
           name: 'description',
-          content: 'Kyle — junior full-stack developer portfolio. Projects, skills, and credentials.',
+          content: 'Kyle — full-stack developer portfolio. Projects, skills, and credentials.',
         },
         { name: 'theme-color', content: '#071018' },
       ],

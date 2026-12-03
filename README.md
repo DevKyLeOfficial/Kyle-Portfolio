@@ -1,6 +1,6 @@
 # Kyle | Portfolio
 
-Personal portfolio for **Kyle** — junior full-stack developer. Built with Nuxt 3, Vue 3, Tailwind CSS, TDesign, and Lenis smooth scroll. Dark emerald theme with loader, projects, credentials, and contact.
+Personal portfolio for **Kyle** —full-stack developer. Built with Nuxt 3, Vue 3, Tailwind CSS, TDesign, and Lenis smooth scroll. Dark emerald theme with loader, projects, credentials, and contact.
 
 **Live site (GitHub Pages):** [devkyleofficial.github.io/Kyle-Portfolio](https://devkyleofficial.github.io/Kyle-Portfolio/)
 

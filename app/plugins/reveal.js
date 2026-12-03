@@ -14,6 +14,8 @@ const reveal = {
     const opts = binding.value && typeof binding.value === 'object' ? binding.value : {}
     const type = opts.type || binding.arg || 'up'
     const delay = opts.delay || 0
+    /** When false (default), leaving the viewport removes reveal so scrolling back re-runs the animation. */
+    const once = opts.once === true
 
     el.classList.add('reveal', `reveal-${type}`)
     if (delay) el.style.transitionDelay = `${delay}ms`
@@ -28,7 +30,9 @@ const reveal = {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             el.classList.add('is-revealed')
-            obs.unobserve(el)
+            if (once) obs.unobserve(el)
+          } else if (!once) {
+            el.classList.remove('is-revealed')
           }
         }
       },
