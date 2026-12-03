@@ -5,21 +5,46 @@ const { mediaUrl, isVisible, onMediaError } = usePublicMedia()
 const preview = ref(null)
 const previewOpen = ref(false)
 
-function sortKey(cert, index) {
-  if (typeof cert.order === 'number' && !Number.isNaN(cert.order)) {
-    return cert.order
+function issuedTimestamp(cert) {
+  if (cert.issuedOn) {
+    const t = Date.parse(String(cert.issuedOn))
+    if (!Number.isNaN(t)) return t
   }
+  const y = Number.parseInt(cert.issued, 10)
+  if (!Number.isNaN(y)) return Date.UTC(y, 11, 31)
+  return 0
+}
+
+function sortRank(cert, index) {
+  if (typeof cert.order === 'number' && !Number.isNaN(cert.order)) return cert.order
   const path = cert.image || ''
   const numbered = path.match(/\/(\d+)\.(png|jpe?g|webp)$/i)
   if (numbered) return Number(numbered[1])
   return index + 1
 }
 
+/** Newest credentials first (issue or training date), then `order`. */
 const sortedCerts = computed(() => {
   const list = (site.certificates ?? []).map((cert, index) => ({ cert, index }))
-  list.sort((a, b) => sortKey(a.cert, a.index) - sortKey(b.cert, b.index))
-  return list.map(({ cert }) => cert)
+  list.sort((a, b) => {
+    const byDate = issuedTimestamp(b.cert) - issuedTimestamp(a.cert)
+    if (byDate !== 0) return byDate
+    return sortRank(a.cert, a.index) - sortRank(b.cert, b.index)
+  })
+  return list.map(({ cert }, index) => ({ ...cert, order: index + 1 }))
 })
+
+function formatIssued(cert) {
+  if (cert.issuedOn) {
+    const d = new Date(`${cert.issuedOn}T12:00:00`)
+    return d.toLocaleDateString('en-PH', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    })
+  }
+  return cert.issued
+}
 
 const groupedSections = computed(() => {
   const byGroup = new Map()
@@ -132,7 +157,7 @@ function closePreview() {
             <div class="flex flex-1 flex-col p-5">
               <p class="text-xs font-semibold text-emerald-400">
                 <span class="font-mono text-slate-500">#{{ cert.order }}</span>
-                · {{ cert.issuer }} · {{ cert.issued }}
+                · {{ cert.issuer }} · {{ formatIssued(cert) }}
               </p>
               <h4 class="mt-2 font-display text-lg font-bold text-slate-100">{{ cert.title }}</h4>
               <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-400">
